@@ -172,6 +172,13 @@ async function fetchAsset(c: Context<AppEnv>, request: Request) {
 // 末尾スラッシュ付きの作品URLも同じルートで扱うため、strictを無効にする。
 const app = new Hono<AppEnv>({ strict: false });
 
+// 変更がすぐ反映されると嬉しいのでブラウザには保存させない
+const forBrowser = (response: Response) => {
+  const copy = new Response(response.body, response);
+  copy.headers.set("Cache-Control", "no-cache");
+  return copy;
+};
+
 // HEADはHonoがGETハンドラーの結果から本文を除いて返すため、キャッシュには常に完全なJSONが入る。
 app.get("/theme.json", async (c) => {
   // 全閲覧者で同じ配色を使うため、クエリやリクエストヘッダーでキャッシュを分けない。
@@ -181,7 +188,7 @@ app.get("/theme.json", async (c) => {
     const cached = await caches.default.match(cacheKey);
 
     if (cached) {
-      return cached;
+      return forBrowser(cached);
     }
   } catch {
     console.error(JSON.stringify({ event: "theme_cache_read_failed" }));
@@ -197,8 +204,9 @@ app.get("/theme.json", async (c) => {
     return c.body(null, 503, { "Cache-Control": "no-store" });
   }
 
+  // KVの読み取り回数を抑えるため、エッジにだけ短く保存する。
   const response = new Response(JSON.stringify({ hue: theme.hue, chroma: theme.chroma }), {
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60, s-maxage=300" },
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, s-maxage=30" },
   });
 
   c.executionCtx.waitUntil(
@@ -207,7 +215,7 @@ app.get("/theme.json", async (c) => {
     }),
   );
 
-  return response;
+  return forBrowser(response);
 });
 
 app.all("/theme.json", (c) => c.body(null, 405));

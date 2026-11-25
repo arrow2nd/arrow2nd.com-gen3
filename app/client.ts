@@ -31,11 +31,7 @@ async function refreshTheme() {
       return;
     }
 
-    // 保存色があるページでは、取得した最新色は次のページから使う。
-    const style = document.documentElement.style;
-    if (!style.getPropertyValue("--color-base")) {
-      style.setProperty("--color-base", `oklch(40% ${theme.chroma} ${theme.hue})`);
-    }
+    document.documentElement.style.setProperty("--color-base", `oklch(40% ${theme.chroma} ${theme.hue})`);
 
     localStorage.setItem("theme", JSON.stringify(theme));
   } catch {
