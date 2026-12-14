@@ -20,7 +20,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "budoux": "^0.10.0",
     "hono": "^4.13.16",
-    "honox": "^0.1.61",
+    "honox": "^0.1.63",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -35,6 +35,6 @@
     "sharp": "^0.35.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.173.1"
   }
 }
