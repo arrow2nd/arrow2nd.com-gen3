@@ -45,6 +45,7 @@ export const careerEntries: CareerEntry[] = [
   {
     period: {
       from: "2024-09",
+      to: "2026-12",
     },
     name: "ちょっと株式会社 (chot Inc.)",
     role: "Webエンジニア",
