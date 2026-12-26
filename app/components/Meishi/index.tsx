@@ -16,14 +16,12 @@ export default function Meishi() {
       </h1>
       <div class={styles.description}>
         <p>
-          <BudouX>{profile.jobTitle}</BudouX>
+          <BudouX>{profile.meishiTitle}</BudouX>
         </p>
         <p class={styles.hobby}>
           <BudouX>{profile.interests[0]}</BudouX>
           <br />
           <BudouX>{profile.interests[1]}</BudouX>
-          <br />
-          <BudouX>{profile.interests[2]}</BudouX>
         </p>
       </div>
     </section>

@@ -1,7 +1,9 @@
 export const profile = {
   name: "arrow2nd",
+  // ファーストビュー専用。メタ情報やMarkdownでは jobTitle を使う
+  meishiTitle: "Tanida Ryoichi / Webエンジニア",
   jobTitle: "フロントエンドエンジニア",
-  interests: ["触りたくなるデザインと、", "やさしいインターネットと、", "口中の水分が全部持っていかれる食べ物がすき"],
+  interests: ["触りたくなるデザインと、", "口内の水分を全部持っていく食べ物がすき"],
   about: [
     { title: "これ好き", text: "シャニマス / ARIA / 上伊那ぼたん / 薬袋カルテ" },
     {
