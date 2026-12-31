@@ -52,4 +52,11 @@ export const careerEntries: CareerEntry[] = [
     name: "ちょっと株式会社 (chot Inc.)",
     role: "Webエンジニア",
   },
+  {
+    period: {
+      from: "2027-01",
+    },
+    name: "フリーランス",
+    role: "Webエンジニア",
+  },
 ];
