@@ -6,6 +6,7 @@ import { parseThemeInput } from "../../shared/theme-input";
 import AppCss from "../components/AppCss";
 import Footer from "../components/Footer";
 import BottomMenu from "../islands/BottomMenu";
+import { getAllDiaryEntries } from "../lib/diary";
 import { buildPersonJsonLd, type JsonLd, JsonLdScript } from "../lib/json-ld";
 import { toAbsoluteUrl } from "../lib/site";
 
@@ -36,6 +37,7 @@ export default jsxRenderer((props, c) => {
     jsonLd = [],
   } = props as RendererComponentProps;
   const jsonLdGraph = [buildPersonJsonLd(), ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])];
+  const hasDiary = getAllDiaryEntries().length > 0;
   const canonicalUrl = toAbsoluteUrl(url);
   const ogImageUrl = toAbsoluteUrl(imageUrl);
   const markdownUrl =
@@ -95,11 +97,11 @@ export default jsxRenderer((props, c) => {
         {diary ? (
           <>
             <Footer atEnd />
-            <BottomMenu atEnd />
+            <BottomMenu atEnd hasDiary={hasDiary} />
           </>
         ) : (
           <>
-            <BottomMenu />
+            <BottomMenu hasDiary={hasDiary} />
             <Footer />
           </>
         )}

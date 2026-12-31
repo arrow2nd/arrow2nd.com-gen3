@@ -6,4 +6,9 @@
   > section + section {
     margin-top: 4.5rem;
   }
+
+  /* 日記セクションが続くときは Works の末尾余白を打ち消し、セクション間の余白をそろえる */
+  > section:has(+ :global(#diary)) {
+    padding-bottom: 0;
+  }
 }

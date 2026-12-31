@@ -4,6 +4,7 @@ import {
   AboutIcon,
   CATEGORY_ICONS,
   ContactIcon,
+  DiaryIcon,
   GitHubIcon,
   HomeIcon,
   MailIcon,
@@ -15,6 +16,7 @@ import styles from "./index.module.css";
 import { setupSectionObserver } from "./observer";
 
 type SectionId = "home" | "about" | "works" | "contact";
+type ActiveSection = SectionId | "diary";
 type PopupId = "works" | "contact";
 
 // 扇の半径(px)。ピルの中央を原点にして各ボタンを配置する。
@@ -72,12 +74,13 @@ const NAV_ICONS = {
 
 type Props = {
   atEnd?: boolean;
+  hasDiary?: boolean;
 };
 
-export default function BottomMenu({ atEnd }: Props) {
+export default function BottomMenu({ atEnd, hasDiary }: Props) {
   const [open, setOpen] = useState(false);
   const [popup, setPopup] = useState<PopupId | null>(null);
-  const [active, setActive] = useState<SectionId>("home");
+  const [active, setActive] = useState<ActiveSection>("home");
 
   const rootRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -129,6 +132,11 @@ export default function BottomMenu({ atEnd }: Props) {
     closeAll();
   };
 
+  const handleDiary = () => {
+    scrollToSection("diary");
+    closeAll();
+  };
+
   // 外側クリックと Esc を拾う document リスナー
   useEffect(() => {
     const handlePointerDown = (e: MouseEvent) => {
@@ -168,7 +176,7 @@ export default function BottomMenu({ atEnd }: Props) {
 
   // 現在地のハイライト
   useEffect(() => {
-    return setupSectionObserver((id) => setActive(id as SectionId));
+    return setupSectionObserver((id) => setActive(id as ActiveSection));
   }, []);
 
   return (
@@ -193,6 +201,14 @@ export default function BottomMenu({ atEnd }: Props) {
               </li>
             );
           })}
+          {hasDiary && (
+            <li>
+              <button type="button" class={styles.popupItem} onClick={handleDiary}>
+                <DiaryIcon class={styles.popupIcon} />
+                <span class={styles.popupLabel}>diary</span>
+              </button>
+            </li>
+          )}
         </ul>
       </div>
 

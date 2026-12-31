@@ -63,6 +63,30 @@ export function ContactIcon(props: Props) {
   );
 }
 
+// notebook
+export function DiaryIcon(props: Props) {
+  return (
+    <Icon {...props}>
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z"
+      />
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="2"
+        d="M9 7h6M9 11h6M9 15h4M4 7h1M4 11h1M4 15h1"
+      />
+    </Icon>
+  );
+}
+
 // --- 作品カテゴリ ---
 
 // imac

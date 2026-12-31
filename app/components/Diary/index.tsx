@@ -7,7 +7,7 @@ type IconProps = {
   class?: string;
 };
 
-function ArrowIcon({ class: className }: IconProps) {
+export function ArrowIcon({ class: className }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -22,7 +22,7 @@ function ArrowIcon({ class: className }: IconProps) {
   );
 }
 
-function DiaryCalendar({ date }: { date: string }) {
+export function DiaryCalendar({ date }: { date: string }) {
   const { year, month, day, weekday } = getDiaryDate(date);
 
   return (
