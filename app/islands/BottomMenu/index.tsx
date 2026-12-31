@@ -70,7 +70,11 @@ const NAV_ICONS = {
   contact: ContactIcon,
 } as const;
 
-export default function BottomMenu() {
+type Props = {
+  atEnd?: boolean;
+};
+
+export default function BottomMenu({ atEnd }: Props) {
   const [open, setOpen] = useState(false);
   const [popup, setPopup] = useState<PopupId | null>(null);
   const [active, setActive] = useState<SectionId>("home");
@@ -168,7 +172,12 @@ export default function BottomMenu() {
   }, []);
 
   return (
-    <nav ref={rootRef} class={styles.root} data-open={open ? "" : undefined} aria-label="メインメニュー">
+    <nav
+      ref={rootRef}
+      class={atEnd ? `${styles.root} ${styles.atEnd}` : styles.root}
+      data-open={open ? "" : undefined}
+      aria-label="メインメニュー"
+    >
       {/* Works popup。カテゴリの縦リスト。常に置いておき、data-open で出し分ける */}
       <div class={`${styles.popup} ${styles.popupWorks}`} data-open={popup === "works" ? "" : undefined}>
         <ul class={styles.popupList}>

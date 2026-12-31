@@ -15,6 +15,12 @@
   }
 }
 
+/* 日記ページでは画面に固定せず、ページ末尾に置く */
+.atEnd {
+  position: relative;
+  inset: auto;
+}
+
 /* --- menu ピルボタン --- */
 
 .menuButton {

@@ -1,0 +1,44 @@
+.root {
+  width: min(100%, 1280px);
+  margin: 0 auto 48px;
+  padding: 56px 64px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @media (width < 768px) {
+    margin-bottom: 34px;
+    padding: 24px 24px 0;
+  }
+}
+
+.back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.1rem;
+
+  svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+.text {
+  display: block;
+  margin-top: 0.12rem;
+}
+
+.rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-head);
+  font-family: var(--font-latin);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+}

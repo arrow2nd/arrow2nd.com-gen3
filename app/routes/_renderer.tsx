@@ -16,6 +16,8 @@ type RendererComponentProps = {
   imageUrl?: string;
   url?: string;
   article?: boolean;
+  markdown?: boolean;
+  diary?: boolean;
   jsonLd?: JsonLd | JsonLd[];
 };
 
@@ -29,12 +31,21 @@ export default jsxRenderer((props, c) => {
     imageUrl = DEFAULT_IMAGE_URL,
     url = c.req.path,
     article = false,
+    markdown,
+    diary = false,
     jsonLd = [],
   } = props as RendererComponentProps;
   const jsonLdGraph = [buildPersonJsonLd(), ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])];
   const canonicalUrl = toAbsoluteUrl(url);
   const ogImageUrl = toAbsoluteUrl(imageUrl);
-  const markdownUrl = article ? `${canonicalUrl}.md` : url === "/" ? toAbsoluteUrl("/index.md") : undefined;
+  const markdownUrl =
+    markdown === false
+      ? undefined
+      : article
+        ? `${canonicalUrl}.md`
+        : url === "/"
+          ? toAbsoluteUrl("/index.md")
+          : undefined;
 
   return (
     <html lang="ja">
@@ -46,6 +57,14 @@ export default jsxRenderer((props, c) => {
         <meta name="image" content={ogImageUrl} />
         <link rel="canonical" href={canonicalUrl} />
         {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+        {diary && (
+          <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="arrow2nd の日記"
+            href={toAbsoluteUrl("/diary/feed.xml")}
+          />
+        )}
         <link rel="icon" href="/favicon.ico" />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:type" content={article ? "article" : "website"} />
@@ -71,10 +90,19 @@ export default jsxRenderer((props, c) => {
         <AppCss />
         <Script src="/app/client.ts" async />
       </head>
-      <body>
+      <body class={diary ? "diary" : undefined}>
         {children}
-        <BottomMenu />
-        <Footer />
+        {diary ? (
+          <>
+            <Footer atEnd />
+            <BottomMenu atEnd />
+          </>
+        ) : (
+          <>
+            <BottomMenu />
+            <Footer />
+          </>
+        )}
       </body>
     </html>
   );
