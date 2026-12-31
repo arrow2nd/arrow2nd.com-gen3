@@ -7,13 +7,6 @@ HonoX + hono/jsx + CSS Modules + SSG。ページはCloudflare Workersのstatic a
 - 作品データは `app/data/works/<category>/<slug>/index.mdx`(元画像PNGも同ディレクトリ)。frontmatter(title/images/link/createdAt)は remark-mdx-frontmatter でビルド時に展開され、`app/lib/works.ts` の `import.meta.glob` で集約される
 - `<img>` の `width` / `height` は `scripts/build-images.mjs` が生成する `app/generated/image-sizes.json`(Git管理外)から `app/lib/image-sizes.ts` 経由で取る。dev / build の先頭で生成される
 
-## 日記
-
-- 記事データは `app/data/diary/<slug>/index.mdx`。frontmatter は `title` と `date`(YYYY-MM-DD) が必須
-- 画像は記事と同じディレクトリに PNG/JPEG を置き、MDX から `./name.png` で参照する。`scripts/build-images.mjs` が `public/images/diary/<slug>/<name>.webp` に変換し、`scripts/remark-diary-images.mjs` が参照先と寸法を書き換える
-- 一覧 `/diary`、記事 `/diary/:slug`、RSS `/diary/feed.xml` を SSG で生成する。記事の Markdown 配信はしない
-- トップの `/` には最新3本の日記セクション(`#diary`)を表示する。BottomMenu は記事があるときは扇の5つ目に Diary を出し、Works のポップアップは作品の4カテゴリだけにする。記事が0本のときはセクションも Diary も出さない
-
 ## CSS Modules の配線(壊さないこと)
 
 Vite/honox の制約を回避するための3点セット。どれか欠けると本番でスタイルが消える。
