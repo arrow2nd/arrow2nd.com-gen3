@@ -15,12 +15,6 @@
   }
 }
 
-/* 日記ページでは画面に固定せず、ページ末尾に置く */
-.atEnd {
-  position: relative;
-  inset: auto;
-}
-
 /* --- menu ピルボタン --- */
 
 .menuButton {
@@ -151,14 +145,11 @@
     transition-delay: 0s, 0s, 0s;
   }
 
-  /* しっぽ(回転正方形)。真下のボタンを指す。
-     右端のボタンでは吹き出しを画面内に寄せるため、ずらした分だけしっぽも右へ補正する */
+  /* しっぽ(回転正方形)。Works は左寄り / Contact は右寄りのボタンへ向ける */
   &::after {
     content: "";
     position: absolute;
     bottom: -6px;
-    left: calc(50% + max(0px, 86px + var(--popup-x) - 50vw));
-    margin-left: -6px;
     width: 12px;
     height: 12px;
     background: var(--color-bg);
@@ -168,13 +159,32 @@
   }
 }
 
-/* 扇のボタン位置に合わせて、ポップアップを真上に置く。
-   幅 360px でも端が切れないよう、右端は 86px(吹き出し半分 + 余白)より内側へ寄せる */
-.popupWorks,
-.popupContact {
-  bottom: calc(1.5rem + var(--popup-bottom));
-  left: min(calc(50% + var(--popup-x)), calc(100% - 86px));
+.popupWorks {
+  /* Worksボタン(扇の右寄り, angle70°)の真上。
+     ボタン中心は原点から右へ cos70°×117≈40px、上端は 1.5rem+sin70°×117+72≈1.5rem+182px。そこから 16px 上に本体下端を置く */
+  bottom: calc(1.5rem + 182px + 16px);
+  left: calc(50% + 40px);
   z-index: 1;
+
+  &::after {
+    /* 真下のボタンを指すよう中央へ(width 12px ぶん補正) */
+    left: 50%;
+    margin-left: -6px;
+  }
+}
+
+.popupContact {
+  /* コンタクトボタン(扇の右端, angle30°)の真上。
+     ボタン中心は原点から右へ cos30°×117≈101px、上端は 1.5rem+sin30°×117+72≈1.5rem+131px。そこから 16px 上に本体下端を置く */
+  bottom: calc(1.5rem + 131px + 16px);
+  left: calc(50% + 101px);
+  z-index: 1;
+
+  &::after {
+    /* 真下のボタンを指すよう中央へ(width 12px ぶん補正) */
+    left: 50%;
+    margin-left: -6px;
+  }
 }
 
 .popupList {

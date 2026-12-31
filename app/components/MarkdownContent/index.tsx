@@ -16,7 +16,7 @@ const link: FC<JSX.IntrinsicElements["a"]> = (props) => (
 );
 
 // MDX 本文の各要素を、サイトのスタイルに差し替える
-const baseComponents: Record<string, FC> = {
+const components: Record<string, FC> = {
   h1: heading("h1"),
   h2: heading("h2"),
   h3: heading("h3"),
@@ -29,16 +29,12 @@ const baseComponents: Record<string, FC> = {
 
 type Props = {
   Content: Work["Content"];
-  components?: Record<string, FC>;
-  class?: string;
 };
 
-export default function MarkdownContent({ Content, components, class: className }: Props) {
-  const merged = components ? { ...baseComponents, ...components } : baseComponents;
-
+export default function MarkdownContent({ Content }: Props) {
   return (
-    <div class={[styles.root, className].filter(Boolean).join(" ")}>
-      <Content components={merged} />
+    <div class={styles.root}>
+      <Content components={components} />
     </div>
   );
 }
