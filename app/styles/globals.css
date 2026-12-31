@@ -54,6 +54,11 @@ body {
   height: 100%;
 }
 
+body.diary {
+  height: auto;
+  min-height: 100svh;
+}
+
 .inline-block {
   display: inline-block;
 }

@@ -1,7 +1,7 @@
 // 今表示しているセクションの id を監視して、変わったら onChange を呼ぶ。
 // 戻り値は後始末用の cleanup 関数
 export function setupSectionObserver(onChange: (id: string) => void): () => void {
-  const sections = ["home", "about", "works"]
+  const sections = ["home", "about", "works", "diary"]
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);
 

@@ -7,6 +7,8 @@ type RendererProps = {
   imageUrl?: string;
   url?: string;
   article?: boolean;
+  markdown?: boolean;
+  diary?: boolean;
   jsonLd?: JsonLd | JsonLd[];
 };
 
