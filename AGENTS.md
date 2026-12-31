@@ -12,7 +12,7 @@ HonoX + hono/jsx + CSS Modules + SSG。ページはCloudflare Workersのstatic a
 - 記事データは `app/data/diary/<slug>/index.mdx`。frontmatter は `title` と `date`(YYYY-MM-DD) が必須
 - 画像は記事と同じディレクトリに PNG/JPEG を置き、MDX から `./name.png` で参照する。`scripts/build-images.mjs` が `public/images/diary/<slug>/<name>.webp` に変換し、`scripts/remark-diary-images.mjs` が参照先と寸法を書き換える
 - 一覧 `/diary`、記事 `/diary/:slug`、RSS `/diary/feed.xml` を SSG で生成する。記事の Markdown 配信はしない
-- トップの `/` には最新3本の日記セクション(`#diary`)を表示し、BottomMenu の Works ポップアップに diary への移動ボタンを置く。記事が0本のときはどちらも出さない
+- トップの `/` には最新3本の日記セクション(`#diary`)を表示する。BottomMenu は記事があるときは扇の5つ目に Diary を出し、Works のポップアップは作品の4カテゴリだけにする。記事が0本のときはセクションも Diary も出さない
 
 ## CSS Modules の配線(壊さないこと)
 
